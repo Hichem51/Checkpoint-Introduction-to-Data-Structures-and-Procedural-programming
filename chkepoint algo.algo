@@ -1,0 +1,85 @@
+ALGORITHM Chekpoint Part 1 :// Sum of elements not common between two sets
+VAR
+    set1 : ARRAY OF INTEGER = [3, 1, 7, 9]
+    set2 : ARRAY OF INTEGER = [2, 4, 1, 9, 3]
+    i, j : INTEGER
+    sum : INTEGER
+    found : BOOLEAN
+BEGIN
+    sum ← 0
+
+    FOR i FROM 0 TO LENGTH(set1) - 1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO LENGTH(set2) - 1 DO
+            IF set1[i] = set2[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + set1[i]
+        END_IF
+    END_FOR
+
+    FOR i FROM 0 TO LENGTH(set2) - 1 DO
+        found ← FALSE
+
+        FOR j FROM 0 TO LENGTH(set1) - 1 DO
+            IF set2[i] = set1[j] THEN
+                found ← TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            sum ← sum + set2[i]
+        END_IF
+    END_FOR
+
+    write(sum)
+END
+
+ALGORITHM Part 2:// Dot product of two vectors
+
+FUNCTION DOT_PRODUCT(v1 : ARRAY OF INTEGER, v2 : ARRAY OF INTEGER) : INTEGER
+VAR
+    i, ps : INTEGER
+BEGIN
+    ps ← 0
+
+    FOR i FROM 0 TO LENGTH(v1) - 1 DO
+        ps ← ps + (v1[i] * v2[i])
+    END_FOR
+
+    RETURN ps
+END_FUNCTION
+
+
+ALGORITHM Part 3:// Check if vectors are orthogonal
+VAR
+    vectors1 : ARRAY OF ARRAY OF INTEGER =
+        [[1, 2, 3],
+         [1, 0, 0]]
+
+    vectors2 : ARRAY OF ARRAY OF INTEGER =
+        [[4, 5, 6],
+         [0, 1, 0]]
+
+    k, ps : INTEGER
+    v1, v2 : ARRAY OF INTEGER
+BEGIN
+    FOR k FROM 0 TO LENGTH(vectors1) - 1 DO
+        v1 ← vectors1[k]
+        v2 ← vectors2[k]
+
+        ps ← DOT_PRODUCT(v1, v2)
+
+        IF ps = 0 THEN
+            write("Vectors are orthogonal")
+        ELSE
+            write("Vectors are not orthogonal")
+        END_IF
+    END_FOR
+END
+
+
